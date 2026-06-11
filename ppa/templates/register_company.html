@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Company Registration</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label>Company Name <span class="text-danger">*</span></label>
+                        <input type="text" name="company_name" class="form-control" placeholder="Enter Company name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>HR Email <span class="text-danger">*</span></label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter Email id" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>HR Contact <span class="text-danger">*</span></label>
+                        <input type="text" name="hr_contact" class="form-control" placeholder="Enter Phone no" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Website <span class="text-danger">*</span></label>
+                        <input type="text" name="website" class="form-control" placeholder="Enter Website url" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Password <span class="text-danger">*</span></label>
+                        <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                    </div>
+                    <p class="text-muted">Fields marked with <span class="text-danger">*</span> are required.</p>
+                    <button class="btn btn-success">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Admin Dashboard</h3>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h5>Students</h5>
+                <h2>{{students}}</h2>
+                <a href="/admin/students" class="btn btn-light btn-sm">Open</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h5>Companies</h5>
+                <h2>{{companies}}</h2>
+                <a href="/admin/companies" class="btn btn-light btn-sm">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning">
+            <div class="card-body text-center">
+                <h5>Drives</h5>
+                <h2>{{drives}}</h2>
+                <a href="/admin/drives" class="btn btn-light btn-sm">Open</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body text-center">
+                <h5>Applications</h5>
+                <h2>{{applications}}</h2>
+                <a href="/admin/applications" class="btn btn-light btn-sm">Open</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<h4>Pending Companies</h4>
+
+{% if pending_companies %}
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Action</th>
+    </tr>
+    {% for company in pending_companies %}
+    <tr>
+        <td>{{company.id}}</td>
+        <td>{{company.company_name}}</td>
+        <td>
+            <a href="/approve_company/{{company.id}}" class="btn btn-success btn-sm">Approve</a>
+            <a href="/reject_company/{{company.id}}" class="btn btn-danger btn-sm">Reject</a>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+
+<div class="alert alert-info">No pending companies available</div>
+
+{% endif %}
+
+
+<h4>Pending Drives</h4>
+
+{% if pending_drives %}
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Company</th>
+        <th>Job</th>
+        <th>Action</th>
+    </tr>
+    {% for drive in pending_drives %}
+    <tr>
+        <td>{{drive.id}}</td>
+        <td>{{drive.company_name}}</td>
+        <td>{{drive.job_title}}</td>
+        <td>
+            <a href="/approve_drive/{{drive.id}}" class="btn btn-success btn-sm">Approve</a>
+            <a href="/reject_drive/{{drive.id}}" class="btn btn-danger btn-sm">Reject</a>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+
+<div class="alert alert-info">No pending drives available</div>
+
+{% endif %}
+
+{% endblock %}

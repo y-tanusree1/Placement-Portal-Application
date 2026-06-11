@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Edit Placement Drive</h3>
+<div class="row">
+    <div class="col-md-6">
+        <form method="POST">
+            <div class="mb-3">
+                <label>Job Title</label>
+                <input type="text" name="title" value="{{drive.job_title}}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Description</label>
+                <textarea name="description" class="form-control" required>{{drive.description}}</textarea>
+            </div>
+            <div class="mb-3">
+                <label>Eligibility</label>
+                <input type="text" name="eligibility" value="{{drive.eligibility}}" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Deadline</label>
+                <input type="date" name="deadline" value="{{drive.deadline}}" class="form-control" required>
+            </div>
+            <button class="btn btn-success">Update Drive</button> <a href="/company/dashboard" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>All Applications</h3>
+
+<form method="POST" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Search">
+        <button class="btn btn-primary"> Search </button>
+    </div>
+</form>
+
+{% if applications %}
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Student</th>
+        <th>Company</th>
+        <th>Job Title</th>
+        <th>Status</th>
+    </tr>
+    {% for app in applications %}
+    <tr>
+        <td>{{app.id}}</td>
+        <td>{{app.student_name}}</td>
+        <td>{{app.company_name}}</td>
+        <td>{{app.job_title}}</td>
+        <td>{{app.status}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<div class="alert alert-info"> No applications available </div>
+
+{% endif %}
+
+{% endblock %}

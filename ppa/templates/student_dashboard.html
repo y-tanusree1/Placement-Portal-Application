@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Welcome, {{ current_student.name }}</h3>
+<hr>
+
+<a href="/student/profile" class="btn btn-primary mt-3">Edit Profile</a>
+<h5>Available Placement Drives</h5>
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Eligibility</th>
+        <th>Deadline</th>
+        <th>Apply</th>
+    </tr>
+    {% for drive in drives %}
+    <tr>
+        <td>{{drive.job_title}}</td>
+        <td>{{drive.company_name}}</td>
+        <td>{{drive.eligibility}}</td>
+        <td>{{drive.deadline}}</td>
+        <td>
+        {% if not current_student.is_active %}
+            <span class="badge bg-danger">Blacklisted</span>
+        {% elif drive.id in applied_drive_ids %}
+            <span class="badge bg-secondary">Applied</span>
+        {% else %}
+            <a href="/apply/{{drive.id}}" class="btn btn-success btn-sm">Apply</a>
+        {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h5>Your Applications</h5>
+
+<table class="table table-striped table-bordered">
+    <tr>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Status</th>
+    </tr>
+    {% for app in applications %}
+    <tr>
+        <td>{{app.job_title}}</td>
+        <td>{{app.company_name}}</td>
+        <td>{{app.status}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

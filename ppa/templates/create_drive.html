@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header"><h4>Create Placement Drive</h4></div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label>Job Title</label>
+                    <input type="text" name="title" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Description</label>
+                    <textarea name="description" class="form-control"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Eligibility</label>
+                    <input type="text" name="eligibility" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Deadline</label>
+                    <input type="date" name="deadline" class="form-control" min="{{ today }}">
+                </div>
+                <button class="btn btn-success">Create</button>
+            </form>
+        </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

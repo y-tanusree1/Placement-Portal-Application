@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Welcome, {{ company.company_name }}</h3>
+<a href="/create_drive" class="btn btn-primary mb-3">Create Placement Drive</a>
+{% if drives %}
+<table class="table table-striped table-bordered table-hover">
+<thead class="table-dark">
+    <tr>
+        <th>Drive ID</th>
+        <th>Job Title</th>
+        <th>Deadline</th>
+        <th>Status</th>
+        <th>Applicants</th>
+        <th>Applications</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+<tbody>
+{% for drive in drives %}
+<tr>
+    <td>{{drive.id}}</td>
+    <td>{{drive.job_title}}</td>
+    <td>{{drive.deadline}}</td>
+    <td>
+        {% if drive.status == "Approved" %}
+        <span class="badge bg-success">Approved</span>
+        {% elif drive.status == "Pending" %}
+        <span class="badge bg-warning text-dark">Pending</span>
+        {% elif drive.status == "Closed" %}
+        <span class="badge bg-secondary">Closed</span>
+        {% endif %}
+    </td>
+    <td>{{drive.applicants}}</td>
+    <td>
+        {% if drive.status == "Approved" or drive.status == "Closed"  and drive.applicants>1 %}
+        <a href="/view_applications/{{drive.id}}" class="btn btn-info btn-sm">View Applications</a>
+        {% else %}
+        <span class="badge bg-secondary">Not Available</span>
+        {% endif %}
+    </td>
+    <td>
+        {% if drive.status != "Closed" %}
+        <a href="/edit_drive/{{drive.id}}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="/close_drive/{{drive.id}}" class="btn btn-secondary btn-sm">Close</a>
+        {% endif %}
+        <a href="/delete_drive/{{drive.id}}" class="btn btn-danger btn-sm">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+    <div class="alert alert-info">Placement drives not created yet</div>
+{% endif %}
+{% endblock %}

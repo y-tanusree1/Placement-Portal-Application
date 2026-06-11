@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h3 class="mb-4">Student Registration</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label>Name <span class="text-danger">*</span></label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter Fullname" required>
+                </div>
+                <div class="mb-3">
+                    <label>Email <span class="text-danger">*</span></label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter Email id" required>
+                </div>
+                <div class="mb-3">
+                    <label>Password <span class="text-danger">*</span></label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter Password" required>
+                </div>
+                <div class="mb-3">
+                    <label>Phone</label>
+                    <input type="text" name="phone" class="form-control" placeholder="Enter Phone no">
+                </div>
+                <div class="mb-3">
+                    <label>Year <span class="text-danger">*</span></label>
+                    <select name="year" class="form-control" required>
+                        <option value="">Select Year</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Branch <span class="text-danger">*</span></label>
+                    <select name="branch" class="form-control" required>
+                        <option value="">Select Branch</option>
+                        <option value="CSE">CSE</option>
+                        <option value="CSD">CSD</option>
+                        <option value="CSM">CSM</option>
+                        <option value="AIM">AIM</option>
+                        <option value="AID">AID</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="EIE">EIE</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="MECHANICAL">MECHANICAL</option>
+                        <option value="BIO TECHNOLOGY">BIO TECHNOLOGY</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>CGPA</label>
+                    <input type="number" step="0.01" min="0" max="10" name="cgpa" class="form-control" placeholder="Enter CGPA">
+                </div>
+                <div class="mb-3">
+                    <label>Upload Resume (PDF)</label>
+                    <input type="file" name="resume" class="form-control">
+                </div>
+                <p class="text-muted small">Fields marked with <span class="text-danger">*</span> are required.</p>
+                <button class="btn btn-success">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

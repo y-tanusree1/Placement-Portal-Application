@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>All Students</h3>
+
+<form method="POST" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Search by name or email">
+        <button class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+{% if students %}
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>
+            {% if student.is_active %}
+                <a href="/admin/deactivate_student/{{ student.id }}" class="btn btn-sm btn-danger">Deactivate</a>
+            {% else %}
+                <span class="badge bg-secondary">Blacklisted</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+
+<div class="alert alert-info">No students available</div>
+
+{% endif %}
+{% endblock %}

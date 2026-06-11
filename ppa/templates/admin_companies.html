@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>All Companies</h3>
+
+<form method="POST" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="keyword" class="form-control" placeholder="Search"> 
+        <button class="btn btn-primary"> Search </button>
+    </div>
+</form>
+
+{% if companies %}
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Website</th>
+        <th>Approved</th>
+    </tr>
+    {% for company in companies %}
+    <tr>
+        <td>{{company.id}}</td>
+        <td>{{company.company_name}}</td>
+        <td>{{company.website}}</td>
+        <td>{{company.approved}}</td>
+    </tr>
+    {% endfor %}
+    </table>
+
+{% else %}
+<div class="alert alert-info">No companies available</div>
+{% endif %}
+
+{% endblock %}
